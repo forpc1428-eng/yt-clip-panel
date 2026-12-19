@@ -3,434 +3,192 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
-  <title>vedsays · YT Shorts 2K Control Panel</title>
-  <style>
-    :root {
-      --bg: #090b10; --card: #121622; --card2: #192031; --border: #252e44;
-      --text: #f0f3fa; --muted: #8f9bb4; --gold: #ffd166; --blue: #4f8cff;
-      --green: #2ecc71; --red: #ff6b6b;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: radial-gradient(circle at top right, #19243d 0%, var(--bg) 48%);
-      color: var(--text); min-height: 100vh; padding: 16px;
-    }
-    .wrap { max-width: 960px; margin: 0 auto; padding-bottom: 40px; }
-    h1 { font-size: 21px; font-weight: 700; letter-spacing: -0.3px; }
-    h1 span { color: var(--gold); }
-    .sub { color: var(--muted); font-size: 13px; margin-top: 4px; }
-    .links { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 16px 0; }
-    @media (max-width: 600px) { .links { grid-template-columns: 1fr; } }
-    .qlink {
-      background: var(--card); border: 1px solid var(--border); color: var(--text);
-      text-decoration: none; padding: 11px 12px; border-radius: 12px; font-size: 13px;
-      font-weight: 600; text-align: center; display: block;
-    }
-    .qlink:hover { border-color: var(--gold); }
-    .card {
-      background: var(--card); border: 1px solid var(--border);
-      border-radius: 16px; padding: 16px; margin-bottom: 14px;
-      box-shadow: 0 10px 28px rgba(0,0,0,0.32);
-    }
-    .card h2 { font-size: 15px; font-weight: 600; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; }
-    .pill { font-size: 11px; padding: 3px 9px; border-radius: 999px; background: var(--card2); border: 1px solid var(--border); color: var(--muted); }
-    .pill.ok { color: #b7f7cf; border-color: #26593b; }
-    .bar-bg { height: 10px; background: var(--card2); border-radius: 999px; overflow: hidden; margin: 8px 0 6px; }
-    .bar-fill { height: 100%; background: linear-gradient(90deg, var(--blue), var(--gold)); width: 0%; transition: width .3s; }
-    label { display: block; font-size: 12px; color: var(--muted); margin: 10px 0 5px; }
-    input[type="text"], input[type="password"], input[type="number"] {
-      width: 100%; background: var(--card2); color: var(--text);
-      border: 1px solid var(--border); border-radius: 10px; padding: 11px 12px; font-size: 14px; outline: none;
-    }
-    input:focus { border-color: var(--blue); }
-    .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-    .grid2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
-    .toggles { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
-    .tgl {
-      display: inline-flex; align-items: center; gap: 6px; font-size: 12px;
-      background: var(--card2); border: 1px solid var(--border); padding: 7px 10px; border-radius: 10px;
-    }
-    .tgl input { accent-color: var(--gold); }
-    .btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
-    button {
-      border: 0; border-radius: 10px; padding: 11px 14px; font-size: 13px; font-weight: 600; cursor: pointer;
-    }
-    .btn-gold { background: var(--gold); color: #111; }
-    .btn-blue { background: var(--blue); color: #fff; }
-    .btn-ghost { background: var(--card2); color: var(--text); border: 1px solid var(--border); }
-    .msg { font-size: 12px; color: var(--gold); margin-top: 8px; min-height: 16px; word-break: break-word; }
-    .item {
-      display: flex; justify-content: space-between; align-items: center; gap: 10px;
-      padding: 10px 0; border-bottom: 1px solid var(--border); font-size: 13px;
-    }
-    .item:last-child { border-bottom: 0; }
-    .item a { color: var(--blue); text-decoration: none; font-size: 12px; white-space: nowrap; }
-    .item small { color: var(--muted); display: block; margin-top: 2px; font-size: 11px; }
-    .slots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
-    @media (max-width: 600px) { .slots { grid-template-columns: 1fr; } }
-    .slot { background: var(--card2); border: 1px solid var(--border); border-radius: 10px; padding: 8px 10px; font-size: 12px; }
-    .slot b { color: var(--gold); display: block; margin-top: 2px; }
-  </style>
+  <title>vedsays · Liquid Glass Shorts Studio</title>
+  <link rel="stylesheet" href="styles/glass.css" />
+  <script src="https://cdn.jsdelivr.net/npm/libsodium-wrappers@0.7.15/dist/libsodium-wrappers.js" defer></script>
 </head>
 <body>
-  <div class="wrap">
-    <header>
-      <h1><span>vedsays</span> · 2K Shorts Control Panel</h1>
-      <div class="sub">30–58s · 1440×2560 · Editorial Gold Captions · 3/day Peak IST · 20-Clip Stock Auto-Refill</div>
-    </header>
+  <div class="app">
+    <div id="unlockBanner" class="card" style="display:none;border-color:rgba(255,209,102,.5);">
+      <h2>🔐 Unlock Private Studio Link</h2>
+      <p class="muted">Enter your studio passcode to connect this device automatically.</p>
+      <div class="g2" style="margin-top:8px;">
+        <input type="password" id="unlockPass" placeholder="Passcode" />
+        <button class="btn-gold" onclick="unlockFromHash()">Unlock Studio</button>
+      </div>
+    </div>
 
-    <div class="links">
+    <div class="topbar">
+      <div class="brand">
+        <h1><span>vedsays</span> · 2K Shorts Studio</h1>
+        <small>30–58s · 4K→2K · Editorial Gold · Self-Healing Gemini Router · 3/day Peak IST</small>
+      </div>
+      <div class="top-actions">
+        <span class="pill warn" id="connPill"><span class="dot"></span>Offline Preview</span>
+        <button class="btn-ghost" onclick="syncAll(false)">↻ Sync</button>
+      </div>
+    </div>
+
+    <div class="quick-grid">
       <a class="qlink" href="https://drive.google.com/drive/folders/1fWVin6J-qAfJgvdyRAHdqxzKF7C8qRjo" target="_blank">📁 Drive: MrBeast Shorts</a>
       <a class="qlink" href="https://studio.youtube.com/channel/UCLbPxt79g0i49hTBQRHKjpQ" target="_blank">▶ YouTube Studio (@vedsays)</a>
-      <a class="qlink" href="https://github.com/forpc1428-eng/yt-clip-automation/actions/workflows/auto_clip_and_schedule.yml" target="_blank">⚡ GitHub Actions Form</a>
+      <a class="qlink" href="https://youtube.com/shorts/FypwNiouxcw" target="_blank">🔥 Latest Short (Live)</a>
     </div>
 
-    <div class="card">
-      <h2>
-        <span>20-Clip Stock Buffer & Live Sync</span>
-        <span class="pill" id="connPill">Offline view</span>
-      </h2>
-      <div class="sub" id="stockText">Connect your GitHub token below to see live stock, runs, and schedule from your phone.</div>
-      <div class="bar-bg"><div class="bar-fill" id="stockBar"></div></div>
-      <div class="slots" id="slotList" style="margin-top:12px;"></div>
+    <div class="tabs">
+      <button class="tab active" data-tab="overview">Overview</button>
+      <button class="tab" data-tab="director">Director (Clip Now)</button>
+      <button class="tab" data-tab="queue">Queue &amp; Settings</button>
+      <button class="tab" data-tab="vault">Key Vault &amp; Models</button>
+      <button class="tab" data-tab="runs">Runs &amp; Scheduled</button>
     </div>
 
-    <div class="card">
-      <h2>Paste Video URL & Trigger Cloud Clip</h2>
-      <label>YouTube URL (leave blank to auto-pick newest MrBeast upload / refill 20 stock)</label>
-      <input type="text" id="video_url" placeholder="https://www.youtube.com/watch?v=..." />
-
-      <div class="grid3">
-        <div><label>Clips</label><input type="number" id="num_clips" min="1" max="10" value="3" /></div>
-        <div><label>Min Sec</label><input type="number" id="min_sec" min="30" max="55" value="30" /></div>
-        <div><label>Max Sec</label><input type="number" id="max_sec" min="35" max="58" value="58" /></div>
+    <!-- OVERVIEW -->
+    <div id="tab-overview" class="panel active">
+      <div class="stats">
+        <div class="stat"><small>Scheduled Stock</small><b id="statStock">—/20</b></div>
+        <div class="stat"><small>Daily Target</small><b id="statPpd">3/day</b></div>
+        <div class="stat"><small>Queue Videos</small><b id="statQueue">14</b></div>
+        <div class="stat"><small>Processed</small><b id="statDone">—</b></div>
       </div>
 
-      <div class="toggles">
-        <label class="tgl"><input type="checkbox" id="captions" checked /> Editorial Captions</label>
-        <label class="tgl"><input type="checkbox" id="hook" checked /> 3s Hook Pill</label>
-        <label class="tgl"><input type="checkbox" id="drive_upload" checked /> Drive First</label>
-        <label class="tgl"><input type="checkbox" id="yt_schedule" checked /> YT Schedule (3/day)</label>
+      <div class="card">
+        <h2>20-Clip Stock Buffer <span class="pill ok"><span class="dot"></span>Drive-First</span></h2>
+        <p class="muted" id="stockCaption">Connect your GitHub token in <b>Key Vault &amp; Models</b> for live stock, encrypted secrets &amp; one-tap cloud triggers.</p>
+        <div class="bar"><div id="stockBar"></div></div>
       </div>
 
-      <div class="btns">
-        <button class="btn-gold" onclick="triggerWorkflow()">🚀 Clip & Schedule Now</button>
-        <button class="btn-blue" onclick="addToQueue()">➕ Add Link to Queue</button>
+      <div class="card">
+        <h2>Next Auto-Schedule Slots (IST)</h2>
+        <div class="slots" id="slotList"></div>
       </div>
-      <div class="msg" id="actionMsg"></div>
     </div>
 
-    <div class="card">
-      <h2>Popular MrBeast Queue <span class="pill" id="queueCount">14 videos</span></h2>
-      <div id="queueList"></div>
+    <!-- DIRECTOR -->
+    <div id="tab-director" class="panel">
+      <div class="card">
+        <h2>Create &amp; Schedule Shorts in Cloud</h2>
+        <label>YouTube URL (leave blank to auto-pick newest @MrBeast upload or refill 20-clip stock)</label>
+        <input type="text" id="d_url" placeholder="https://www.youtube.com/watch?v=..." />
+        <div class="g3">
+          <div><label>Clips</label><input type="number" id="d_count" min="1" max="10" value="3" /></div>
+          <div><label>Min Sec</label><input type="number" id="d_min" min="30" max="55" value="30" /></div>
+          <div><label>Max Sec</label><input type="number" id="d_max" min="35" max="58" value="58" /></div>
+        </div>
+        <div class="g2">
+          <div><label>Posts / Day</label><input type="number" id="d_ppd" min="1" max="6" value="3" /></div>
+          <div><label>Quality</label><input type="text" value="4K/2K/1080p-Prem → 1440×2560 CRF16" disabled /></div>
+        </div>
+        <div class="toggles">
+          <label class="tgl"><input type="checkbox" id="d_captions" checked /> Editorial Gold Captions</label>
+          <label class="tgl"><input type="checkbox" id="d_hook" checked /> 3s Top Hook Pill</label>
+          <label class="tgl"><input type="checkbox" id="d_drive" checked /> Sync Drive First</label>
+          <label class="tgl"><input type="checkbox" id="d_yt" checked /> Auto-Schedule YT</label>
+          <label class="tgl"><input type="checkbox" id="d_force" /> Force Re-clip</label>
+        </div>
+        <div class="btns">
+          <button class="btn-gold" onclick="triggerClipWorkflow()">🚀 Launch on GitHub 24/7 Cloud</button>
+          <button class="btn-blue" onclick="addQueueLink()">➕ Add Link to Queue</button>
+        </div>
+        <p class="muted" id="directorMsg" style="margin-top:10px;color:var(--gold);"></p>
+      </div>
     </div>
 
-    <div class="card">
-      <h2>Recent Scheduled / Runs <span class="pill" id="runPill">—</span></h2>
-      <div id="runsList"><div class="sub">Connect token below for live runs & scheduled Shorts.</div></div>
+    <!-- QUEUE & SETTINGS -->
+    <div id="tab-queue" class="panel">
+      <div class="card">
+        <h2>Automation Settings (<code>config.json</code>)</h2>
+        <div class="g2">
+          <div><label>Target Stock Buffer</label><input type="number" id="cfg_stock" min="3" max="60" value="20" /></div>
+          <div><label>Max Source Height (2160=4K, 1440=2K)</label><input type="number" id="cfg_height" value="2160" /></div>
+        </div>
+        <div class="g2">
+          <div><label>Daily Slots (IST 24h, comma-separated)</label><input type="text" id="cfg_slots" value="10:00, 15:30, 20:30" /></div>
+          <div><label>Default Clips / Run</label><input type="number" id="cfg_count" min="1" max="10" value="3" /></div>
+        </div>
+        <div class="btns"><button class="btn-gold" onclick="saveConfig()">💾 Save Settings Live to GitHub</button></div>
+      </div>
+
+      <div class="card">
+        <h2>Popular MrBeast Queue <span class="pill" id="queueCount">14 videos</span></h2>
+        <div class="list" id="queueList"></div>
+      </div>
     </div>
 
-    <div class="card">
-      <h2>🔑 API Keys & Secrets Hub <span class="pill ok">Encrypted on GitHub</span></h2>
-      <div class="sub">All keys stay safely encrypted in GitHub Secrets (never inside code). Use the buttons below to create and add them in seconds:</div>
-      <div class="links" style="margin:12px 0 6px;">
-        <a class="qlink" href="https://aistudio.google.com/apikey" target="_blank">1. Get Gemini Key ↗</a>
-        <a class="qlink" href="https://github.com/forpc1428-eng/yt-clip-automation/settings/secrets/actions/new" target="_blank">2. Add to GitHub Secrets ↗</a>
-        <a class="qlink" href="https://github.com/forpc1428-eng/yt-clip-automation/settings/secrets/actions" target="_blank">View All Secrets ↗</a>
+    <!-- KEY VAULT & MODELS -->
+    <div id="tab-vault" class="panel">
+      <div class="card">
+        <h2>1. Connect GitHub (Saved ONLY on this device)</h2>
+        <p class="muted">Create a Fine-Grained Token scoped to <code>yt-clip-automation</code> with <b>Actions (R/W)</b>, <b>Contents (R/W)</b>, and <b>Secrets (R/W)</b>.</p>
+        <div class="g2" style="margin-top:8px;">
+          <div><label>Private Repo</label><input type="text" id="connRepo" value="forpc1428-eng/yt-clip-automation" /></div>
+          <div><label>Fine-Grained PAT</label><input type="password" id="connPat" placeholder="github_pat_..." /></div>
+        </div>
+        <div class="btns">
+          <button class="btn-gold" onclick="connectGitHub()">Connect Studio Live</button>
+          <a class="btn btn-ghost" href="https://github.com/settings/personal-access-tokens/new" target="_blank">Create Token ↗</a>
+          <button class="btn-bad" onclick="disconnectGitHub()">Disconnect</button>
+        </div>
       </div>
-      <div class="item">
-        <div><div><code>GEMINI_API_KEY</code></div><small>Smart AI hooks, titles, hashtags, category + auto model fallback (2.5-flash → flash-lite → 2.0-flash)</small></div>
-        <button class="btn-ghost" onclick="copyText('GEMINI_API_KEY')">Copy Name</button>
+
+      <div class="card">
+        <h2>2. Encrypted Key Vault (NaCl SealedBox → GitHub Secrets)</h2>
+        <div id="secretBadges" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;"></div>
+        <label>Single Gemini Key (<code>GEMINI_API_KEY</code>) — <a href="https://aistudio.google.com/apikey" target="_blank" style="color:var(--blue);">Get key ↗</a></label>
+        <div class="g2"><input type="password" id="secGemini" placeholder="Paste Gemini key..." /><button class="btn-blue" onclick="saveSecretFromInput('secGemini','GEMINI_API_KEY')">Encrypt &amp; Save</button></div>
+
+        <label>Multiple Gemini Keys (<code>GEMINI_KEYS</code>, comma/newline separated for rotation)</label>
+        <div class="g2"><textarea id="secGeminiMulti" placeholder="key1, key2, key3"></textarea><button class="btn-blue" onclick="saveSecretFromInput('secGeminiMulti','GEMINI_KEYS')">Encrypt &amp; Save</button></div>
+
+        <label>Burner YouTube Cookies Base64 (<code>YT_COOKIES_B64</code>, optional)</label>
+        <div class="g2"><textarea id="secCookies" placeholder="Base64 of burner cookies.txt"></textarea><button class="btn-ghost" onclick="saveSecretFromInput('secCookies','YT_COOKIES_B64')">Encrypt &amp; Save</button></div>
+
+        <div class="g2" style="margin-top:8px;">
+          <div><label>Telegram Bot Token</label><input type="password" id="secTgTok" placeholder="123456:ABC..." /><button class="btn-ghost" style="margin-top:6px;" onclick="saveSecretFromInput('secTgTok','TELEGRAM_BOT_TOKEN')">Save Token</button></div>
+          <div><label>Telegram Chat ID</label><input type="text" id="secTgChat" placeholder="987654321" /><button class="btn-ghost" style="margin-top:6px;" onclick="saveSecretFromInput('secTgChat','TELEGRAM_CHAT_ID')">Save Chat ID</button></div>
+        </div>
+        <p class="muted" id="vaultMsg" style="margin-top:10px;color:var(--gold);"></p>
       </div>
-      <div class="item">
-        <div><div><code>YT_COOKIES_B64</code> <span class="pill">Optional</span></div><small>Burner account cookies if GitHub IP hits YouTube bot checks</small></div>
-        <button class="btn-ghost" onclick="copyText('YT_COOKIES_B64')">Copy Name</button>
+
+      <div class="card">
+        <h2>3. Self-Healing AI Model Health <span class="pill" id="modelPill">—</span></h2>
+        <div class="btns" style="margin-top:0;margin-bottom:10px;">
+          <button class="btn-gold" onclick="triggerModelProbe()">🧪 Test AI Keys &amp; Models Live</button>
+        </div>
+        <div class="list" id="modelHealthList"><div class="muted">Connect GitHub token to view live probe results.</div></div>
       </div>
-      <div class="item">
-        <div><div><code>TELEGRAM_BOT_TOKEN</code> &amp; <code>TELEGRAM_CHAT_ID</code> <span class="pill">Optional</span></div><small>Instant Telegram ping after each clip &amp; schedule</small></div>
-        <button class="btn-ghost" onclick="copyText('TELEGRAM_BOT_TOKEN')">Copy Name</button>
+
+      <div class="card">
+        <h2>4. Generate Passcode Link for Your Phone (AES-GCM)</h2>
+        <p class="muted">Creates an encrypted link you can open on mobile with a simple passcode instead of re-pasting your token.</p>
+        <div class="g2" style="margin-top:8px;">
+          <input type="password" id="sharePass" placeholder="Choose passcode (4+ chars)" />
+          <button class="btn-ghost" onclick="makeShareLink()">Generate Encrypted Link</button>
+        </div>
+        <div id="shareOutWrap" style="display:none;margin-top:10px;">
+          <input type="text" id="shareOut" readonly />
+          <div class="btns"><button class="btn-blue" onclick="copyShareLink()">Copy Mobile Link</button></div>
+        </div>
       </div>
-      <div class="sub" style="margin-top:8px;">Already configured live: <b style="color:var(--green)">DRIVE_FOLDER_ID</b> ✅ · <b style="color:var(--green)">GOOGLE_TOKEN_B64</b> ✅ (account: <code>gghh142800@gmail.com</code> → <code>@vedsays</code>)</div>
-      <div class="msg" id="keyMsg"></div>
     </div>
 
-    <div class="card">
-      <h2>⚙️ Automation Settings (<code>config.json</code>)</h2>
-      <div class="grid2">
-        <div><label>Target Stock Buffer</label><input type="number" id="cfg_stock" min="3" max="60" value="20" /></div>
-        <div><label>Source Max Quality</label><input type="number" id="cfg_height" value="2160" placeholder="2160 (4K) or 1440 (2K)" /></div>
+    <!-- RUNS -->
+    <div id="tab-runs" class="panel">
+      <div class="card">
+        <h2>Live Runs &amp; Scheduled Shorts <span class="pill" id="runCountPill">—</span></h2>
+        <div class="list" id="runsList"><div class="muted">Connect your GitHub token in Key Vault to view live workflow runs &amp; scheduled Shorts.</div></div>
       </div>
-      <div class="grid2">
-        <div><label>Daily Slots (IST, 24h comma-sep)</label><input type="text" id="cfg_slots" value="10:00, 15:30, 20:30" /></div>
-        <div><label>Default Clips / Run</label><input type="number" id="cfg_count" min="1" max="10" value="3" /></div>
-      </div>
-      <div class="btns">
-        <button class="btn-ghost" onclick="saveRemoteConfig()">💾 Save Settings to GitHub</button>
-      </div>
-      <div class="msg" id="cfgMsg"></div>
     </div>
 
-    <div class="card">
-      <h2>Mobile Device Connection (Stored ONLY on this device)</h2>
-      <div class="sub">Paste a GitHub Fine-Grained Token (repo: <code>yt-clip-automation</code>, permissions: <b>Actions</b> read/write + <b>Contents</b> read/write) to trigger clips, edit settings &amp; add queue links directly from your phone.</div>
-      <div class="btns" style="margin-top:8px;">
-        <a class="qlink" style="display:inline-block;padding:8px 12px;" href="https://github.com/settings/personal-access-tokens/new" target="_blank">Create Fine-Grained Token ↗</a>
-      </div>
-      <div class="grid2" style="margin-top:8px;">
-        <input type="password" id="ghToken" placeholder="github_pat_..." />
-        <button class="btn-ghost" onclick="saveToken()">Connect & Refresh Live Data</button>
-      </div>
-      <div class="btns" style="margin-top:8px;">
-        <button class="btn-ghost" onclick="clearToken()">Disconnect Token</button>
-      </div>
-      <div class="msg" id="tokMsg"></div>
-    </div>
+    <footer>
+      Account: <code>gghh142800@gmail.com</code> (Drive + <code>@vedsays</code>) ·
+      <a href="privacy.html">Privacy Policy</a> ·
+      <a href="terms.html">Terms</a>
+    </footer>
   </div>
 
-  <script>
-    const REPO = 'forpc1428-eng/yt-clip-automation';
-    const WORKFLOW = 'auto_clip_and_schedule.yml';
-    const TARGET_STOCK = 20;
-    const IST_SLOTS = ['10:00', '15:30', '20:30'];
-
-    const DEFAULT_QUEUE = [
-      {video_id:'hUYP14z7zOQ',title:'I Recreated Video Games in Real Life',views:50000000,clips:3},
-      {video_id:'plN7JMbadRg',title:'Eat Everything In A Grocery Store, Win $1,000,000',views:388000000,clips:3},
-      {video_id:'RE3_PGwDwhw',title:'Lose 150 Lbs Together, Win $250,000',views:221000000,clips:3},
-      {video_id:'gTKS8SAwUzE',title:'I Survived The Most Extreme Places On Earth',views:161000000,clips:3},
-      {video_id:'GpQSUjNsNm0',title:'7 Days Stranded in The Arctic',views:157000000,clips:3},
-      {video_id:'Af6i6ChAVTw',title:'Last To Leave Mansion, Keeps It',views:151000000,clips:3},
-      {video_id:'6C-xmYnZ_Rc',title:'Drive Around Earth In Lamborghini, Keep It!',views:147000000,clips:3},
-      {video_id:'Qtl8lJwbd4g',title:'Escape 100 Cops, Win $500,000',views:145000000,clips:3},
-      {video_id:'AaMdXZMvT3w',title:'Survive 30 Days On An Island With Your Ex, Win $250,000',views:130000000,clips:3},
-      {video_id:'q6fgVVmdpgY',title:'Last Person Standing Wins $250,000',views:124000000,clips:3},
-      {video_id:'iYlODtkyw_I',title:'Survive 30 Days Chained To A Stranger, Win $250,000',views:118000000,clips:3},
-      {video_id:'_c2e1NcI3Sc',title:'Beat Professional Athlete, Win $100,000',views:112000000,clips:3},
-      {video_id:'__fmDj0ZJ1Q',title:'50 YouTube Legends Fight For $1,000,000',views:101000000,clips:3},
-      {video_id:'lVylRtlPOIE',title:'I Granted 100 Kids Their Biggest Wish!',views:84000000,clips:2},
-    ];
-
-    function getTok() { return localStorage.getItem('ytclip_gh_tok') || ''; }
-    function headers() {
-      const h = { 'Accept': 'application/vnd.github+json', 'Content-Type': 'application/json' };
-      const t = getTok();
-      if (t) h['Authorization'] = `Bearer ${t}`;
-      return h;
-    }
-
-    function fmtViews(v) {
-      if (!v) return 'custom';
-      return v >= 1e6 ? `${Math.round(v/1e6)}M views` : `${v} views`;
-    }
-
-    function renderSlots(lastIso) {
-      const now = new Date();
-      let floor = new Date(now.getTime() + 30 * 60000);
-      if (lastIso) {
-        const ldt = new Date(new Date(lastIso).getTime() + 5 * 60000);
-        if (ldt > floor) floor = ldt;
-      }
-      const istOffset = 5.5 * 3600000;
-      const out = [];
-      for (let d = 0; d < 10 && out.length < 6; d++) {
-        const base = new Date(floor.getTime() + istOffset + d * 86400000);
-        const y = base.getUTCFullYear(), m = base.getUTCMonth(), day = base.getUTCDate();
-        for (const s of IST_SLOTS) {
-          const [hh, mm] = s.split(':').map(Number);
-          const utcMs = Date.UTC(y, m, day, hh, mm) - istOffset;
-          if (utcMs >= floor.getTime() && out.length < 6) {
-            const dt = new Date(utcMs + istOffset);
-            const label = dt.toLocaleDateString('en-US', { weekday:'short', day:'numeric', month:'short', timeZone:'UTC' });
-            const h12 = hh % 12 || 12;
-            const ap = hh >= 12 ? 'PM' : 'AM';
-            out.push(`<div class="slot">Slot #${out.length+1}<b>${label} · ${h12}:${String(mm).padStart(2,'0')} ${ap} IST</b></div>`);
-          }
-        }
-      }
-      document.getElementById('slotList').innerHTML = out.join('');
-    }
-
-    function renderQueue(videos, processed = {}) {
-      document.getElementById('queueCount').textContent = `${videos.length} videos`;
-      document.getElementById('queueList').innerHTML = videos.map(v => {
-        const id = v.video_id;
-        const url = v.url || `https://www.youtube.com/watch?v=${id}`;
-        const done = !!processed[id];
-        return `<div class="item">
-          <div>
-            <div>${done ? '✅ ' : ''}${v.title || id}</div>
-            <small>${fmtViews(v.views)} · ${v.clips || 3} clips</small>
-          </div>
-          <a href="${url}" target="_blank">Open ↗</a>
-        </div>`;
-      }).join('');
-    }
-
-    async function fetchFile(path) {
-      const r = await fetch(`https://api.github.com/repos/${REPO}/contents/${path}`, { headers: headers() });
-      if (!r.ok) throw new Error(`HTTP ${r.status}`);
-      const j = await r.json();
-      return { sha: j.sha, data: JSON.parse(atob(j.content.replace(/\n/g, ''))) };
-    }
-
-    async function refreshLive() {
-      renderSlots(null);
-      renderQueue(DEFAULT_QUEUE, {});
-      const tok = getTok();
-      if (!tok) return;
-      document.getElementById('ghToken').value = tok;
-
-      try {
-        const [{ data: state }, { data: queue }, { data: cfg }, runsRes] = await Promise.all([
-          fetchFile('state.json'),
-          fetchFile('queue.json'),
-          fetchFile('config.json'),
-          fetch(`https://api.github.com/repos/${REPO}/actions/runs?per_page=6`, { headers: headers() }),
-        ]);
-        window.__cfg = cfg;
-        document.getElementById('cfg_stock').value = cfg.clips?.target_stock ?? 20;
-        document.getElementById('cfg_height').value = cfg.drive?.source_max_height ?? 2160;
-        document.getElementById('cfg_slots').value = (cfg.schedule?.daily_slots_local || IST_SLOTS).join(', ');
-        document.getElementById('cfg_count').value = cfg.clips?.default_count ?? 3;
-
-        const pill = document.getElementById('connPill');
-        pill.textContent = 'Connected Live';
-        pill.classList.add('ok');
-
-        const now = Date.now();
-        const future = (state.scheduled_items || []).filter(x => new Date(x.publish_at_utc).getTime() > now);
-        const pct = Math.min(100, Math.round((future.length / TARGET_STOCK) * 100));
-        document.getElementById('stockBar').style.width = `${pct}%`;
-        document.getElementById('stockText').textContent = `Scheduled Stock: ${future.length} / ${TARGET_STOCK} Shorts queued (auto-refills 3/day)`;
-        renderSlots(state.last_scheduled_utc);
-        renderQueue(queue.videos || DEFAULT_QUEUE, state.processed_videos || {});
-
-        if (runsRes.ok) {
-          const rj = await runsRes.json();
-          const runs = rj.workflow_runs || [];
-          document.getElementById('runPill').textContent = runs[0] ? (runs[0].conclusion || runs[0].status) : 'none';
-          const items = [];
-          for (const f of future.slice(0, 6)) {
-            items.push(`<div class="item"><div><div>${f.title}</div><small>Scheduled · ${new Date(f.publish_at_utc).toLocaleString()}</small></div><a href="${f.url}" target="_blank">Short ↗</a></div>`);
-          }
-          for (const r of runs) {
-            items.push(`<div class="item"><div><div>${r.name}</div><small>${r.status} · ${r.conclusion || 'running'} · ${new Date(r.created_at).toLocaleString()}</small></div><a href="${r.html_url}" target="_blank">Log ↗</a></div>`);
-          }
-          document.getElementById('runsList').innerHTML = items.join('') || '<div class="sub">No runs yet.</div>';
-        }
-      } catch (e) {
-        document.getElementById('connPill').textContent = 'Token Error';
-        document.getElementById('tokMsg').textContent = `Could not load live repo data: ${e.message}`;
-      }
-    }
-
-    async function triggerWorkflow() {
-      const m = document.getElementById('actionMsg');
-      if (!getTok()) {
-        m.textContent = 'Connect your GitHub token below first — or tap "GitHub Actions Form" above!';
-        return;
-      }
-      m.textContent = 'Triggering GitHub Actions...';
-      const body = {
-        ref: 'main',
-        inputs: {
-          video_url: document.getElementById('video_url').value.trim(),
-          num_clips: String(document.getElementById('num_clips').value || 3),
-          min_sec: String(document.getElementById('min_sec').value || 30),
-          max_sec: String(document.getElementById('max_sec').value || 58),
-          captions: document.getElementById('captions').checked,
-          hook_overlay: document.getElementById('hook').checked,
-          drive_upload: document.getElementById('drive_upload').checked,
-          yt_schedule: document.getElementById('yt_schedule').checked,
-          posts_per_day: '3',
-        }
-      };
-      const res = await fetch(`https://api.github.com/repos/${REPO}/actions/workflows/${WORKFLOW}/dispatches`, {
-        method: 'POST', headers: headers(), body: JSON.stringify(body),
-      });
-      m.textContent = res.ok ? '✅ Started on GitHub Cloud! Refresh in 10s to watch live run.' : `❌ Error HTTP ${res.status}`;
-      setTimeout(refreshLive, 4000);
-    }
-
-    async function addToQueue() {
-      const m = document.getElementById('actionMsg');
-      const url = document.getElementById('video_url').value.trim();
-      if (!url) { m.textContent = 'Paste a YouTube URL first.'; return; }
-      if (!getTok()) { m.textContent = 'Connect your GitHub token below to edit queue.json.'; return; }
-      const match = url.match(/(?:v=|youtu\.be\/|shorts\/)([A-Za-z0-9_-]{11})/);
-      if (!match) { m.textContent = 'Could not find 11-char YouTube video ID in URL.'; return; }
-      const vid = match[1];
-      try {
-        const cur = await fetchFile('queue.json');
-        const list = cur.data.videos || [];
-        if (list.some(v => v.video_id === vid)) { m.textContent = 'Already in queue!'; return; }
-        list.unshift({ video_id: vid, url, title: `Custom (${vid})`, views: 0, clips: Number(document.getElementById('num_clips').value || 3), priority: 0 });
-        cur.data.videos = list;
-        const put = await fetch(`https://api.github.com/repos/${REPO}/contents/queue.json`, {
-          method: 'PUT', headers: headers(),
-          body: JSON.stringify({
-            message: `feat: add ${vid} to queue from mobile panel`,
-            content: btoa(JSON.stringify(cur.data, null, 2) + '\n'),
-            sha: cur.sha,
-          }),
-        });
-        m.textContent = put.ok ? `✅ Added ${vid} to top of queue!` : `❌ HTTP ${put.status}`;
-        if (put.ok) refreshLive();
-      } catch (e) {
-        m.textContent = `❌ ${e.message}`;
-      }
-    }
-
-    function copyText(txt) {
-      navigator.clipboard?.writeText(txt);
-      const m = document.getElementById('keyMsg');
-      m.textContent = `Copied "${txt}" — tap "2. Add to GitHub Secrets" above and paste it as the secret name.`;
-    }
-
-    async function saveRemoteConfig() {
-      const m = document.getElementById('cfgMsg');
-      if (!getTok()) { m.textContent = 'Connect your GitHub token below first to save config.json remotely.'; return; }
-      try {
-        const cur = await fetchFile('config.json');
-        const cfg = cur.data;
-        const slots = document.getElementById('cfg_slots').value.split(',').map(s => s.trim()).filter(Boolean);
-        cfg.clips.target_stock = Number(document.getElementById('cfg_stock').value || 20);
-        cfg.clips.default_count = Number(document.getElementById('cfg_count').value || 3);
-        cfg.drive.source_max_height = Number(document.getElementById('cfg_height').value || 2160);
-        cfg.schedule.daily_slots_local = slots.length ? slots : IST_SLOTS;
-        cfg.schedule.posts_per_day = cfg.schedule.daily_slots_local.length;
-        const put = await fetch(`https://api.github.com/repos/${REPO}/contents/config.json`, {
-          method: 'PUT', headers: headers(),
-          body: JSON.stringify({
-            message: 'chore: update settings from mobile Control Panel',
-            content: btoa(JSON.stringify(cfg, null, 2) + '\n'),
-            sha: cur.sha,
-          }),
-        });
-        m.textContent = put.ok ? '✅ Saved config.json live to GitHub!' : `❌ HTTP ${put.status}`;
-        if (put.ok) refreshLive();
-      } catch (e) {
-        m.textContent = `❌ ${e.message}`;
-      }
-    }
-
-    function saveToken() {
-      const t = document.getElementById('ghToken').value.trim();
-      if (!t) { document.getElementById('tokMsg').textContent = 'Paste a token first.'; return; }
-      localStorage.setItem('ytclip_gh_tok', t);
-      document.getElementById('tokMsg').textContent = 'Saved locally on this device. Loading live data...';
-      refreshLive();
-    }
-    function clearToken() {
-      localStorage.removeItem('ytclip_gh_tok');
-      document.getElementById('ghToken').value = '';
-      document.getElementById('connPill').textContent = 'Offline view';
-      document.getElementById('connPill').classList.remove('ok');
-      document.getElementById('tokMsg').textContent = 'Disconnected.';
-    }
-
-    refreshLive();
-  </script>
+  <div class="toast" id="toast"></div>
+  <script src="js/vault.js"></script>
+  <script src="js/app.js"></script>
 </body>
 </html>
