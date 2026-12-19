@@ -84,7 +84,10 @@ function renderQueue(videos, processed = {}) {
           <div>${done ? "✅ " : ""}${esc(v.title || id)}</div>
           <small>${fmtViews(v.views)} · ${v.clips || 3} clips</small>
         </div>
-        <a href="${esc(url)}" target="_blank">YouTube ↗</a>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <a href="${esc(url)}" target="_blank">YouTube ↗</a>
+          ${window.Vault.getSession().pat ? `<button class="btn-ghost" style="padding:4px 8px;font-size:11px;" onclick="removeFromQueue('${esc(id)}')">✕</button>` : ""}
+        </div>
       </div>`;
     })
     .join("");
@@ -357,8 +360,62 @@ async function unlockFromHash() {
   }
 }
 
+const PREFS_KEY = "ytclip_director_prefs_v1";
+
+function loadPrefs() {
+  try {
+    const p = JSON.parse(localStorage.getItem(PREFS_KEY) || "{}");
+    if (p.count) $("d_count").value = p.count;
+    if (p.min) $("d_min").value = p.min;
+    if (p.max) $("d_max").value = p.max;
+    if (p.ppd) $("d_ppd").value = p.ppd;
+    if (typeof p.captions === "boolean") $("d_captions").checked = p.captions;
+    if (typeof p.hook === "boolean") $("d_hook").checked = p.hook;
+    if (typeof p.drive === "boolean") $("d_drive").checked = p.drive;
+    if (typeof p.yt === "boolean") $("d_yt").checked = p.yt;
+  } catch (_) {}
+}
+
+function savePrefs() {
+  try {
+    localStorage.setItem(PREFS_KEY, JSON.stringify({
+      count: Number($("d_count").value || 3),
+      min: Number($("d_min").value || 30),
+      max: Number($("d_max").value || 58),
+      ppd: Number($("d_ppd").value || 3),
+      captions: $("d_captions").checked,
+      hook: $("d_hook").checked,
+      drive: $("d_drive").checked,
+      yt: $("d_yt").checked,
+    }));
+  } catch (_) {}
+}
+
+async function quickRefillNow() {
+  if (!window.Vault.getSession().pat) { switchTab("vault"); toast("Connect GitHub token in Key Vault first", "bad"); return; }
+  $("d_url").value = "";
+  await triggerClipWorkflow();
+}
+
+async function removeFromQueue(videoId) {
+  if (!window.Vault.getSession().pat) { switchTab("vault"); toast("Connect GitHub token first", "bad"); return; }
+  try {
+    const cur = await window.Vault.ghGetJsonFile("queue.json");
+    cur.data.videos = (cur.data.videos || []).filter((v) => v.video_id !== videoId);
+    await window.Vault.ghPutJsonFile("queue.json", cur.data, `chore: remove ${videoId} from queue`, cur.sha);
+    toast(`Removed ${videoId} from queue`, "ok");
+    syncAll(true);
+  } catch (e) {
+    toast(e.message, "bad");
+  }
+}
+
 document.addEventListener("DOMContentLoaded", () => {
   window.Vault.loadSavedSession();
+  loadPrefs();
+  ["d_count", "d_min", "d_max", "d_ppd", "d_captions", "d_hook", "d_drive", "d_yt"].forEach((id) => {
+    $(id)?.addEventListener("change", savePrefs);
+  });
   document.querySelectorAll(".tab").forEach((b) => b.addEventListener("click", () => switchTab(b.dataset.tab)));
   checkAccessHash();
   syncAll(true);
