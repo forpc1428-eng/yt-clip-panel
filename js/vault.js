@@ -106,17 +106,30 @@ async function ghPutJsonFile(path, obj, message, sha) {
   });
 }
 
-// Client-side NaCl SealedBox encryption directly into GitHub Actions Secrets
+// Client-side NaCl SealedBox encryption (tweetnacl + blake2b) -> GitHub Actions Secrets
 async function setGitHubSecret(secretName, secretValue) {
   if (!session.pat) throw new Error("Connect your GitHub token first.");
-  if (!window.sodium) throw new Error("Encryption library still loading — retry in 2 seconds.");
-  await window.sodium.ready;
-  const sodium = window.sodium;
+  if (!window.nacl || typeof window.blake2b !== "function") {
+    throw new Error("Encryption library failed to load — refresh page.");
+  }
   const pub = await ghApi("/actions/secrets/public-key");
-  const binKey = sodium.from_base64(pub.key, sodium.base64_variants.ORIGINAL);
-  const binSec = sodium.from_string(secretValue);
-  const encryptedBytes = sodium.crypto_box_seal(binSec, binKey);
-  const encrypted_value = sodium.to_base64(encryptedBytes, sodium.base64_variants.ORIGINAL);
+  const pubBytes = Uint8Array.from(atob(pub.key), (c) => c.charCodeAt(0));
+  const msgBytes = _enc.encode(secretValue);
+
+  const eph = window.nacl.box.keyPair();
+  const nonceInput = new Uint8Array(eph.publicKey.length + pubBytes.length);
+  nonceInput.set(eph.publicKey, 0);
+  nonceInput.set(pubBytes, eph.publicKey.length);
+  const nonce = window.blake2b(nonceInput, null, 24);
+  const cipher = window.nacl.box(msgBytes, nonce, pubBytes, eph.secretKey);
+
+  const sealed = new Uint8Array(eph.publicKey.length + cipher.length);
+  sealed.set(eph.publicKey, 0);
+  sealed.set(cipher, eph.publicKey.length);
+
+  let bin = "";
+  for (let i = 0; i < sealed.length; i++) bin += String.fromCharCode(sealed[i]);
+  const encrypted_value = btoa(bin);
 
   await ghApi(`/actions/secrets/${encodeURIComponent(secretName)}`, {
     method: "PUT",
