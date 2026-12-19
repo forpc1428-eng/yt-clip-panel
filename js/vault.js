@@ -142,6 +142,54 @@ async function listGitHubSecrets() {
   return ghApi("/actions/secrets");
 }
 
+async function panelRepoApi(path, opts = {}) {
+  const url = `https://api.github.com/repos/${PANEL_REPO_DEFAULT}${path}`;
+  const res = await fetch(url, {
+    cache: "no-store",
+    ...opts,
+    headers: getAuthHeaders(opts.headers || {}),
+  });
+  if (!res.ok) {
+    const txt = await res.text().catch(() => "");
+    throw new Error(`Panel Repo HTTP ${res.status}${txt ? ": " + txt.slice(0, 120) : ""}`);
+  }
+  if (res.status === 204) return null;
+  return res.json();
+}
+
+async function publishCloudVault(passcode) {
+  if (!session.pat) throw new Error("Connect your GitHub token first.");
+  const blob = await encryptVaultObj({ repo: session.repo, pat: session.pat }, passcode);
+  let sha = null;
+  try {
+    const cur = await panelRepoApi("/contents/vault.enc.json");
+    sha = cur.sha;
+  } catch (_) {}
+  const jsonStr = JSON.stringify({ v: 1, updatedAt: new Date().toISOString(), blob }, null, 2) + "\n";
+  const raw = _enc.encode(jsonStr);
+  let bin = "";
+  for (let i = 0; i < raw.length; i++) bin += String.fromCharCode(raw[i]);
+  await panelRepoApi("/contents/vault.enc.json", {
+    method: "PUT",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      message: "chore: update encrypted cross-device studio vault",
+      content: btoa(bin),
+      ...(sha ? { sha } : {}),
+    }),
+  });
+}
+
+async function revokeCloudVault() {
+  if (!session.pat) throw new Error("Connect your GitHub token first.");
+  const cur = await panelRepoApi("/contents/vault.enc.json");
+  await panelRepoApi("/contents/vault.enc.json", {
+    method: "DELETE",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ message: "chore: revoke encrypted cross-device vault", sha: cur.sha }),
+  });
+}
+
 window.Vault = {
   REPO_DEFAULT,
   PANEL_REPO_DEFAULT,
@@ -156,4 +204,6 @@ window.Vault = {
   ghPutJsonFile,
   setGitHubSecret,
   listGitHubSecrets,
+  publishCloudVault,
+  revokeCloudVault,
 };

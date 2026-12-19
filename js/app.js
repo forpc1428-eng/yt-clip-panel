@@ -339,11 +339,51 @@ function copyShareLink() {
   toast("Copied link!", "ok");
 }
 
+async function publishCloudPassVault() {
+  const pass = $("sharePass").value;
+  if (!window.Vault.getSession().pat) { toast("Connect GitHub token first", "bad"); return; }
+  if (!pass || pass.length < 4) { toast("Passcode must be 4+ characters", "bad"); return; }
+  try {
+    $("cloudVaultMsg").textContent = "Encrypting & saving vault.enc.json for all devices...";
+    await window.Vault.publishCloudVault(pass);
+    $("sharePass").value = "";
+    $("cloudVaultMsg").textContent = "Saved! Open this URL on any phone/PC and unlock with your passcode (live in ~30s).";
+    toast("Cross-device Cloud Vault saved!", "ok");
+  } catch (e) {
+    $("cloudVaultMsg").textContent = `Error: ${e.message}`;
+    toast(e.message, "bad");
+  }
+}
+
+async function deleteCloudPassVault() {
+  if (!confirm("Delete encrypted vault.enc.json from all devices?")) return;
+  try {
+    await window.Vault.revokeCloudVault();
+    $("cloudVaultMsg").textContent = "Cloud Vault revoked.";
+    toast("Cloud Vault revoked", "ok");
+  } catch (e) {
+    toast(e.message, "bad");
+  }
+}
+
 async function checkAccessHash() {
   const m = location.hash.match(/access=([A-Za-z0-9_-]+)/);
-  if (!m) return;
-  $("unlockBanner").style.display = "block";
-  window.__pendingBlob = m[1];
+  if (m) {
+    $("unlockBanner").style.display = "block";
+    window.__pendingBlob = m[1];
+    return;
+  }
+  if (window.Vault.getSession().pat) return;
+  try {
+    const res = await fetch(`./vault.enc.json?t=${Date.now()}`, { cache: "no-store" });
+    if (res.ok) {
+      const data = await res.json();
+      if (data?.blob) {
+        $("unlockBanner").style.display = "block";
+        window.__pendingBlob = data.blob;
+      }
+    }
+  } catch (_) {}
 }
 
 async function unlockFromHash() {

@@ -164,12 +164,17 @@
       </div>
 
       <div class="card">
-        <h2>4. Generate Passcode Link for Your Phone (AES-GCM)</h2>
-        <p class="muted">Creates an encrypted link you can open on mobile with a simple passcode instead of re-pasting your token.</p>
+        <h2>4. Save Forever Across All Devices (Passcode Vault)</h2>
+        <p class="muted">Encrypts your GitHub connection with AES-256-GCM using a single passcode and saves <code>vault.enc.json</code> to your panel repo — open <code>yt-clip-panel</code> on any phone or laptop and unlock with just your passcode!</p>
         <div class="g2" style="margin-top:8px;">
-          <input type="password" id="sharePass" placeholder="Choose passcode (4+ chars)" />
-          <button class="btn-ghost" onclick="makeShareLink()">Generate Encrypted Link</button>
+          <input type="password" id="sharePass" placeholder="Choose studio passcode (4+ chars)" />
+          <button class="btn-gold" onclick="publishCloudPassVault()">☁️ Save Forever (All Devices)</button>
         </div>
+        <div class="btns">
+          <button class="btn-ghost" onclick="makeShareLink()">Generate #access Link Instead</button>
+          <button class="btn-bad" onclick="deleteCloudPassVault()">🗑 Revoke Cloud Vault</button>
+        </div>
+        <p class="muted" id="cloudVaultMsg" style="margin-top:8px;color:var(--gold);"></p>
         <div id="shareOutWrap" style="display:none;margin-top:10px;">
           <input type="text" id="shareOut" readonly />
           <div class="btns"><button class="btn-blue" onclick="copyShareLink()">Copy Mobile Link</button></div>
