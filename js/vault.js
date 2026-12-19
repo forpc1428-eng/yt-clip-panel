@@ -82,6 +82,11 @@ async function ghApi(path, opts = {}) {
   });
   if (!res.ok) {
     const txt = await res.text().catch(() => "");
+    if (res.status === 403 && txt.includes("Resource not accessible by personal access token")) {
+      throw new Error(
+        `GitHub 403: Your token is missing permissions (need Classic Token with 'repo' + 'workflow', OR Fine-Grained Token with Actions R/W + Contents R/W + Secrets R/W on both repos).`
+      );
+    }
     throw new Error(`GitHub HTTP ${res.status}${txt ? ": " + txt.slice(0, 140) : ""}`);
   }
   if (res.status === 204) return null;
