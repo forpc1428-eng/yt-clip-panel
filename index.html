@@ -3,190 +3,197 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
-  <title>vedsays · Liquid Glass Shorts Studio</title>
+  <title>vedsays · 2K Shorts 24/7 Live Studio</title>
   <link rel="stylesheet" href="styles/glass.css" />
   <script src="https://cdn.jsdelivr.net/npm/tweetnacl@1.0.3/nacl-fast.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/blakejs@1.2.1/blake2b.min.js"></script>
 </head>
 <body>
   <div class="app">
-    <div id="unlockBanner" class="card" style="display:none;border-color:rgba(255,209,102,.5);">
-      <h2>🔐 Unlock Private Studio Link</h2>
-      <p class="muted">Enter your studio passcode to connect this device automatically.</p>
+    <div id="unlockBanner" class="card" style="display:none;border-color:rgba(255,209,102,.55);">
+      <h2>🔐 Unlock Studio (Saved Across Devices)</h2>
+      <p class="muted">Enter your studio passcode to connect live on this device.</p>
       <div class="g2" style="margin-top:8px;">
-        <input type="password" id="unlockPass" placeholder="Passcode" />
+        <input type="password" id="unlockPass" placeholder="Studio Passcode" />
         <button class="btn-gold" onclick="unlockFromHash()">Unlock Studio</button>
       </div>
     </div>
 
     <div class="topbar">
       <div class="brand">
-        <h1><span>vedsays</span> · 2K Shorts Studio</h1>
-        <small>30–58s · 4K→2K · Editorial Gold · Self-Healing Gemini Router · 3/day Peak IST</small>
+        <h1><span>vedsays</span> · 2K Shorts Live Studio</h1>
+        <small>30–58s · 4K→2K · Editorial Gold · Self-Healing Gemini · Drive-First → 3/day IST</small>
       </div>
       <div class="top-actions">
         <span class="pill warn" id="connPill"><span class="dot"></span>Offline Preview</span>
-        <button class="btn-ghost" onclick="syncAll(false)">↻ Sync</button>
+        <span class="pill" id="autoSyncPill">Auto-sync: 8s</span>
+        <button class="btn-ghost" onclick="syncAll(false)">↻ Sync Now</button>
       </div>
     </div>
 
     <div class="quick-grid">
       <a class="qlink" href="https://drive.google.com/drive/folders/1fWVin6J-qAfJgvdyRAHdqxzKF7C8qRjo" target="_blank">📁 Drive: MrBeast Shorts</a>
       <a class="qlink" href="https://studio.youtube.com/channel/UCLbPxt79g0i49hTBQRHKjpQ" target="_blank">▶ YouTube Studio (@vedsays)</a>
-      <a class="qlink" href="https://youtube.com/shorts/FypwNiouxcw" target="_blank">🔥 Latest Short (Live)</a>
+      <a class="qlink" href="https://youtube.com/shorts/FypwNiouxcw" target="_blank">🔥 First Live Short</a>
     </div>
 
-    <div class="tabs">
-      <button class="tab active" data-tab="overview">Overview</button>
-      <button class="tab" data-tab="director">Director (Clip Now)</button>
-      <button class="tab" data-tab="queue">Queue &amp; Settings</button>
-      <button class="tab" data-tab="vault">Key Vault &amp; Models</button>
-      <button class="tab" data-tab="runs">Runs &amp; Scheduled</button>
+    <!-- LIVE KPI BAR -->
+    <div class="stats">
+      <div class="stat"><small>Scheduled Stock</small><b id="statStock">—/20</b></div>
+      <div class="stat"><small>Daily Target</small><b id="statPpd">3/day</b></div>
+      <div class="stat"><small>Queue Videos</small><b id="statQueue">14</b></div>
+      <div class="stat"><small>AI Health</small><b id="statAi">—</b></div>
     </div>
 
-    <!-- OVERVIEW -->
-    <div id="tab-overview" class="panel active">
-      <div class="stats">
-        <div class="stat"><small>Scheduled Stock</small><b id="statStock">—/20</b></div>
-        <div class="stat"><small>Daily Target</small><b id="statPpd">3/day</b></div>
-        <div class="stat"><small>Queue Videos</small><b id="statQueue">14</b></div>
-        <div class="stat"><small>Processed</small><b id="statDone">—</b></div>
-      </div>
+    <div class="two-col">
+      <div>
+        <!-- ONE-CLICK MAKE ANYTIME -->
+        <div class="card">
+          <h2>🚀 One-Click Make &amp; Schedule Anytime</h2>
+          <label>YouTube URL (leave blank to auto-pick newest @MrBeast upload / refill 20-clip stock)</label>
+          <input type="text" id="d_url" placeholder="https://www.youtube.com/watch?v=..." />
+          <div class="g3">
+            <div><label>Clips</label><input type="number" id="d_count" min="1" max="10" value="3" /></div>
+            <div><label>Min Sec</label><input type="number" id="d_min" min="30" max="55" value="30" /></div>
+            <div><label>Max Sec</label><input type="number" id="d_max" min="35" max="58" value="58" /></div>
+          </div>
+          <div class="g2">
+            <div><label>Posts / Day</label><input type="number" id="d_ppd" min="1" max="6" value="3" /></div>
+            <div><label>Output Quality</label><input type="text" value="4K/2K → 1440×2560 CRF16" disabled /></div>
+          </div>
+          <div class="toggles">
+            <label class="tgl"><input type="checkbox" id="d_captions" checked /> Editorial Gold Captions</label>
+            <label class="tgl"><input type="checkbox" id="d_hook" checked /> 3s Top Hook Pill</label>
+            <label class="tgl"><input type="checkbox" id="d_drive" checked /> Drive First</label>
+            <label class="tgl"><input type="checkbox" id="d_yt" checked /> YT Schedule</label>
+            <label class="tgl"><input type="checkbox" id="d_force" /> Force Re-clip</label>
+          </div>
+          <div class="btns">
+            <button class="btn-gold" onclick="triggerClipWorkflow()">🚀 Clip &amp; Schedule Now</button>
+            <button class="btn-blue" onclick="quickRefillNow()">⚡ Auto-Refill 3 Now</button>
+            <button class="btn-ghost" onclick="addQueueLink()">➕ Add to Queue</button>
+            <button class="btn-ghost" onclick="triggerModelProbe()">🧪 Test AI Models</button>
+          </div>
+          <p class="muted" id="directorMsg" style="margin-top:8px;color:var(--gold);"></p>
+        </div>
 
-      <div class="card">
-        <h2>20-Clip Stock Buffer <span class="pill ok"><span class="dot"></span>Drive-First</span></h2>
-        <p class="muted" id="stockCaption">Connect your GitHub token in <b>Key Vault &amp; Models</b> for live stock, encrypted secrets &amp; one-tap cloud triggers.</p>
-        <div class="bar"><div id="stockBar"></div></div>
-        <div class="btns" style="margin-top:12px;">
-          <button class="btn-gold" onclick="quickRefillNow()">⚡ Auto-Refill 3 Clips Now</button>
-          <button class="btn-ghost" onclick="triggerModelProbe()">🧪 Check AI Health</button>
+        <!-- LIVE PIPELINE MONITOR & LOGS -->
+        <div class="card">
+          <h2>
+            <span>📡 Live Pipeline Monitor &amp; Logs</span>
+            <span class="pill" id="liveRunPill">Idle</span>
+          </h2>
+          <p class="muted" id="liveRunSummary">Connect your GitHub Classic Token below to see live steps &amp; logs.</p>
+          <div class="steps" id="liveSteps"></div>
+          <div class="btns" style="margin-top:10px;">
+            <button class="btn-ghost" onclick="fetchLatestRunLog()">↻ Refresh Live Logs</button>
+            <a class="btn btn-ghost" id="liveRunLink" href="https://github.com/forpc1428-eng/yt-clip-automation/actions" target="_blank">Open Run on GitHub ↗</a>
+          </div>
+          <pre class="console" id="liveConsole">Waiting for live connection...</pre>
         </div>
-      </div>
 
-      <div class="card">
-        <h2>Next Auto-Schedule Slots (IST)</h2>
-        <div class="slots" id="slotList"></div>
-      </div>
-    </div>
-
-    <!-- DIRECTOR -->
-    <div id="tab-director" class="panel">
-      <div class="card">
-        <h2>Create &amp; Schedule Shorts in Cloud</h2>
-        <label>YouTube URL (leave blank to auto-pick newest @MrBeast upload or refill 20-clip stock)</label>
-        <input type="text" id="d_url" placeholder="https://www.youtube.com/watch?v=..." />
-        <div class="g3">
-          <div><label>Clips</label><input type="number" id="d_count" min="1" max="10" value="3" /></div>
-          <div><label>Min Sec</label><input type="number" id="d_min" min="30" max="55" value="30" /></div>
-          <div><label>Max Sec</label><input type="number" id="d_max" min="35" max="58" value="58" /></div>
-        </div>
-        <div class="g2">
-          <div><label>Posts / Day</label><input type="number" id="d_ppd" min="1" max="6" value="3" /></div>
-          <div><label>Quality</label><input type="text" value="4K/2K/1080p-Prem → 1440×2560 CRF16" disabled /></div>
-        </div>
-        <div class="toggles">
-          <label class="tgl"><input type="checkbox" id="d_captions" checked /> Editorial Gold Captions</label>
-          <label class="tgl"><input type="checkbox" id="d_hook" checked /> 3s Top Hook Pill</label>
-          <label class="tgl"><input type="checkbox" id="d_drive" checked /> Sync Drive First</label>
-          <label class="tgl"><input type="checkbox" id="d_yt" checked /> Auto-Schedule YT</label>
-          <label class="tgl"><input type="checkbox" id="d_force" /> Force Re-clip</label>
-        </div>
-        <div class="btns">
-          <button class="btn-gold" onclick="triggerClipWorkflow()">🚀 Launch on GitHub 24/7 Cloud</button>
-          <button class="btn-blue" onclick="addQueueLink()">➕ Add Link to Queue</button>
-        </div>
-        <p class="muted" id="directorMsg" style="margin-top:10px;color:var(--gold);"></p>
-      </div>
-    </div>
-
-    <!-- QUEUE & SETTINGS -->
-    <div id="tab-queue" class="panel">
-      <div class="card">
-        <h2>Automation Settings (<code>config.json</code>)</h2>
-        <div class="g2">
-          <div><label>Target Stock Buffer</label><input type="number" id="cfg_stock" min="3" max="60" value="20" /></div>
-          <div><label>Max Source Height (2160=4K, 1440=2K)</label><input type="number" id="cfg_height" value="2160" /></div>
-        </div>
-        <div class="g2">
-          <div><label>Daily Slots (IST 24h, comma-separated)</label><input type="text" id="cfg_slots" value="10:00, 15:30, 20:30" /></div>
-          <div><label>Default Clips / Run</label><input type="number" id="cfg_count" min="1" max="10" value="3" /></div>
-        </div>
-        <div class="btns"><button class="btn-gold" onclick="saveConfig()">💾 Save Settings Live to GitHub</button></div>
-      </div>
-
-      <div class="card">
-        <h2>Popular MrBeast Queue <span class="pill" id="queueCount">14 videos</span></h2>
-        <div class="list" id="queueList"></div>
-      </div>
-    </div>
-
-    <!-- KEY VAULT & MODELS -->
-    <div id="tab-vault" class="panel">
-      <div class="card">
-        <h2>1. Connect GitHub (Saved ONLY on this device)</h2>
-        <p class="muted">Create a Fine-Grained Token scoped to <code>yt-clip-automation</code> with <b>Actions (R/W)</b>, <b>Contents (R/W)</b>, and <b>Secrets (R/W)</b>.</p>
-        <div class="g2" style="margin-top:8px;">
-          <div><label>Private Repo</label><input type="text" id="connRepo" value="forpc1428-eng/yt-clip-automation" /></div>
-          <div><label>Fine-Grained PAT</label><input type="password" id="connPat" placeholder="github_pat_..." /></div>
-        </div>
-        <div class="btns">
-          <button class="btn-gold" onclick="connectGitHub()">Connect Studio Live</button>
-          <a class="btn btn-ghost" href="https://github.com/settings/personal-access-tokens/new" target="_blank">Create Token ↗</a>
-          <button class="btn-bad" onclick="disconnectGitHub()">Disconnect</button>
+        <!-- RECENT CLIPS WITH DRIVE + YT LINKS -->
+        <div class="card">
+          <h2>
+            <span>🎬 Rendered Clips (Drive Status &amp; Direct Video Links)</span>
+            <span class="pill" id="clipsCountPill">0 clips</span>
+          </h2>
+          <div class="list" id="recentClipsList">
+            <div class="muted">Clips rendered by the pipeline will appear here with direct Drive video links &amp; YouTube Short links.</div>
+          </div>
         </div>
       </div>
 
-      <div class="card">
-        <h2>2. Encrypted Key Vault (NaCl SealedBox → GitHub Secrets)</h2>
-        <div id="secretBadges" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;"></div>
-        <label>Single Gemini Key (<code>GEMINI_API_KEY</code>) — <a href="https://aistudio.google.com/apikey" target="_blank" style="color:var(--blue);">Get key ↗</a></label>
-        <div class="g2"><input type="password" id="secGemini" placeholder="Paste Gemini key..." /><button class="btn-blue" onclick="saveSecretFromInput('secGemini','GEMINI_API_KEY')">Encrypt &amp; Save</button></div>
-
-        <label>Multiple Gemini Keys (<code>GEMINI_KEYS</code>, comma/newline separated for rotation)</label>
-        <div class="g2"><textarea id="secGeminiMulti" placeholder="key1, key2, key3"></textarea><button class="btn-blue" onclick="saveSecretFromInput('secGeminiMulti','GEMINI_KEYS')">Encrypt &amp; Save</button></div>
-
-        <label>Burner YouTube Cookies Base64 (<code>YT_COOKIES_B64</code>, optional)</label>
-        <div class="g2"><textarea id="secCookies" placeholder="Base64 of burner cookies.txt"></textarea><button class="btn-ghost" onclick="saveSecretFromInput('secCookies','YT_COOKIES_B64')">Encrypt &amp; Save</button></div>
-
-        <div class="g2" style="margin-top:8px;">
-          <div><label>Telegram Bot Token</label><input type="password" id="secTgTok" placeholder="123456:ABC..." /><button class="btn-ghost" style="margin-top:6px;" onclick="saveSecretFromInput('secTgTok','TELEGRAM_BOT_TOKEN')">Save Token</button></div>
-          <div><label>Telegram Chat ID</label><input type="text" id="secTgChat" placeholder="987654321" /><button class="btn-ghost" style="margin-top:6px;" onclick="saveSecretFromInput('secTgChat','TELEGRAM_CHAT_ID')">Save Chat ID</button></div>
+      <div>
+        <!-- STOCK & SCHEDULE SLOTS -->
+        <div class="card">
+          <h2>📅 20-Clip Stock &amp; Next IST Slots</h2>
+          <p class="muted" id="stockCaption">Buffer: —/20 Shorts queued · 3/day peak IST</p>
+          <div class="bar"><div id="stockBar"></div></div>
+          <div class="slots" id="slotList"></div>
         </div>
-        <p class="muted" id="vaultMsg" style="margin-top:10px;color:var(--gold);"></p>
-      </div>
 
-      <div class="card">
-        <h2>3. Self-Healing AI Model Health <span class="pill" id="modelPill">—</span></h2>
-        <div class="btns" style="margin-top:0;margin-bottom:10px;">
-          <button class="btn-gold" onclick="triggerModelProbe()">🧪 Test AI Keys &amp; Models Live</button>
+        <!-- RECENT RUNS -->
+        <div class="card">
+          <h2>⚡ Recent GitHub Runs <span class="pill" id="runCountPill">—</span></h2>
+          <div class="list" id="runsList"><div class="muted">Connect token below to view runs.</div></div>
         </div>
-        <div class="list" id="modelHealthList"><div class="muted">Connect GitHub token to view live probe results.</div></div>
-      </div>
 
-      <div class="card">
-        <h2>4. Save Forever Across All Devices (Passcode Vault)</h2>
-        <p class="muted">Encrypts your GitHub connection with AES-256-GCM using a single passcode and saves <code>vault.enc.json</code> to your panel repo — open <code>yt-clip-panel</code> on any phone or laptop and unlock with just your passcode!</p>
-        <div class="g2" style="margin-top:8px;">
-          <input type="password" id="sharePass" placeholder="Choose studio passcode (4+ chars)" />
-          <button class="btn-gold" onclick="publishCloudPassVault()">☁️ Save Forever (All Devices)</button>
+        <!-- AI HEALTH -->
+        <div class="card">
+          <h2>🤖 Self-Healing AI Health <span class="pill" id="modelPill">—</span></h2>
+          <div class="list" id="modelHealthList"><div class="muted">No probe data yet.</div></div>
         </div>
-        <div class="btns">
-          <button class="btn-ghost" onclick="makeShareLink()">Generate #access Link Instead</button>
-          <button class="btn-bad" onclick="deleteCloudPassVault()">🗑 Revoke Cloud Vault</button>
-        </div>
-        <p class="muted" id="cloudVaultMsg" style="margin-top:8px;color:var(--gold);"></p>
-        <div id="shareOutWrap" style="display:none;margin-top:10px;">
-          <input type="text" id="shareOut" readonly />
-          <div class="btns"><button class="btn-blue" onclick="copyShareLink()">Copy Mobile Link</button></div>
+
+        <!-- QUEUE & SETTINGS -->
+        <div class="card">
+          <h2>📚 Popular MrBeast Queue &amp; Settings <span class="pill" id="queueCount">14 videos</span></h2>
+          <div class="g2">
+            <div><label>Target Stock</label><input type="number" id="cfg_stock" min="3" max="60" value="20" /></div>
+            <div><label>Max Source Height</label><input type="number" id="cfg_height" value="2160" /></div>
+          </div>
+          <div class="g2">
+            <div><label>Daily Slots (IST 24h)</label><input type="text" id="cfg_slots" value="10:00, 15:30, 20:30" /></div>
+            <div><label>Default Clips / Run</label><input type="number" id="cfg_count" min="1" max="10" value="3" /></div>
+          </div>
+          <div class="btns" style="margin-bottom:12px;">
+            <button class="btn-gold" onclick="saveConfig()">💾 Save Settings</button>
+          </div>
+          <div class="list" id="queueList" style="max-height:300px;overflow-y:auto;"></div>
         </div>
       </div>
     </div>
 
-    <!-- RUNS -->
-    <div id="tab-runs" class="panel">
-      <div class="card">
-        <h2>Live Runs &amp; Scheduled Shorts <span class="pill" id="runCountPill">—</span></h2>
-        <div class="list" id="runsList"><div class="muted">Connect your GitHub token in Key Vault to view live workflow runs &amp; scheduled Shorts.</div></div>
+    <!-- KEY VAULT & CROSS-DEVICE SETUP -->
+    <div class="card">
+      <h2>🔑 GitHub Connection, Secrets Vault &amp; Save Forever Across All Devices</h2>
+      <div class="g2">
+        <div>
+          <label>Private Repo</label>
+          <input type="text" id="connRepo" value="forpc1428-eng/yt-clip-automation" />
+        </div>
+        <div>
+          <label>Classic Token (<code>repo</code> + <code>workflow</code>) — <a href="https://github.com/settings/tokens/new" target="_blank" style="color:var(--blue);">Generate ↗</a></label>
+          <input type="password" id="connPat" placeholder="ghp_..." />
+        </div>
+      </div>
+      <div class="btns">
+        <button class="btn-gold" onclick="connectGitHub()">Connect Studio Live</button>
+        <button class="btn-bad" onclick="disconnectGitHub()">Disconnect</button>
+      </div>
+
+      <div id="secretBadges" style="display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 8px;"></div>
+
+      <div class="g2">
+        <div>
+          <label>Gemini Key (<code>GEMINI_API_KEY</code>)</label>
+          <div class="g2"><input type="password" id="secGemini" placeholder="Paste key..." /><button class="btn-blue" onclick="saveSecretFromInput('secGemini','GEMINI_API_KEY')">Encrypt &amp; Save</button></div>
+        </div>
+        <div>
+          <label>Multi-Key Rotation (<code>GEMINI_KEYS</code>)</label>
+          <div class="g2"><input type="password" id="secGeminiMulti" placeholder="key1, key2..." /><button class="btn-blue" onclick="saveSecretFromInput('secGeminiMulti','GEMINI_KEYS')">Encrypt &amp; Save</button></div>
+        </div>
+      </div>
+
+      <div class="g2" style="margin-top:8px;">
+        <div>
+          <label>Burner Cookies Base64 (<code>YT_COOKIES_B64</code>)</label>
+          <div class="g2"><input type="password" id="secCookies" placeholder="Base64 cookies..." /><button class="btn-ghost" onclick="saveSecretFromInput('secCookies','YT_COOKIES_B64')">Encrypt &amp; Save</button></div>
+        </div>
+        <div>
+          <label>Save Forever Across All Devices (Passcode Vault)</label>
+          <div class="g2"><input type="password" id="sharePass" placeholder="4+ char passcode" /><button class="btn-gold" onclick="publishCloudPassVault()">☁️ Save Forever</button></div>
+        </div>
+      </div>
+      <div class="btns">
+        <button class="btn-ghost" onclick="makeShareLink()">Generate #access Link</button>
+        <button class="btn-bad" onclick="deleteCloudPassVault()">🗑 Revoke Cloud Vault</button>
+      </div>
+      <p class="muted" id="vaultMsg" style="margin-top:8px;color:var(--gold);"></p>
+      <p class="muted" id="cloudVaultMsg" style="margin-top:4px;color:var(--gold);"></p>
+      <div id="shareOutWrap" style="display:none;margin-top:8px;">
+        <input type="text" id="shareOut" readonly />
+        <div class="btns"><button class="btn-blue" onclick="copyShareLink()">Copy Link</button></div>
       </div>
     </div>
 
