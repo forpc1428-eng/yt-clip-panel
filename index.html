@@ -132,8 +132,51 @@
     </div>
 
     <div class="card">
+      <h2>🔑 API Keys & Secrets Hub <span class="pill ok">Encrypted on GitHub</span></h2>
+      <div class="sub">All keys stay safely encrypted in GitHub Secrets (never inside code). Use the buttons below to create and add them in seconds:</div>
+      <div class="links" style="margin:12px 0 6px;">
+        <a class="qlink" href="https://aistudio.google.com/apikey" target="_blank">1. Get Gemini Key ↗</a>
+        <a class="qlink" href="https://github.com/forpc1428-eng/yt-clip-automation/settings/secrets/actions/new" target="_blank">2. Add to GitHub Secrets ↗</a>
+        <a class="qlink" href="https://github.com/forpc1428-eng/yt-clip-automation/settings/secrets/actions" target="_blank">View All Secrets ↗</a>
+      </div>
+      <div class="item">
+        <div><div><code>GEMINI_API_KEY</code></div><small>Smart AI hooks, titles, hashtags, category + auto model fallback (2.5-flash → flash-lite → 2.0-flash)</small></div>
+        <button class="btn-ghost" onclick="copyText('GEMINI_API_KEY')">Copy Name</button>
+      </div>
+      <div class="item">
+        <div><div><code>YT_COOKIES_B64</code> <span class="pill">Optional</span></div><small>Burner account cookies if GitHub IP hits YouTube bot checks</small></div>
+        <button class="btn-ghost" onclick="copyText('YT_COOKIES_B64')">Copy Name</button>
+      </div>
+      <div class="item">
+        <div><div><code>TELEGRAM_BOT_TOKEN</code> &amp; <code>TELEGRAM_CHAT_ID</code> <span class="pill">Optional</span></div><small>Instant Telegram ping after each clip &amp; schedule</small></div>
+        <button class="btn-ghost" onclick="copyText('TELEGRAM_BOT_TOKEN')">Copy Name</button>
+      </div>
+      <div class="sub" style="margin-top:8px;">Already configured live: <b style="color:var(--green)">DRIVE_FOLDER_ID</b> ✅ · <b style="color:var(--green)">GOOGLE_TOKEN_B64</b> ✅ (account: <code>gghh142800@gmail.com</code> → <code>@vedsays</code>)</div>
+      <div class="msg" id="keyMsg"></div>
+    </div>
+
+    <div class="card">
+      <h2>⚙️ Automation Settings (<code>config.json</code>)</h2>
+      <div class="grid2">
+        <div><label>Target Stock Buffer</label><input type="number" id="cfg_stock" min="3" max="60" value="20" /></div>
+        <div><label>Source Max Quality</label><input type="number" id="cfg_height" value="2160" placeholder="2160 (4K) or 1440 (2K)" /></div>
+      </div>
+      <div class="grid2">
+        <div><label>Daily Slots (IST, 24h comma-sep)</label><input type="text" id="cfg_slots" value="10:00, 15:30, 20:30" /></div>
+        <div><label>Default Clips / Run</label><input type="number" id="cfg_count" min="1" max="10" value="3" /></div>
+      </div>
+      <div class="btns">
+        <button class="btn-ghost" onclick="saveRemoteConfig()">💾 Save Settings to GitHub</button>
+      </div>
+      <div class="msg" id="cfgMsg"></div>
+    </div>
+
+    <div class="card">
       <h2>Mobile Device Connection (Stored ONLY on this device)</h2>
-      <div class="sub">Paste a GitHub Fine-Grained Token (repo: <code>yt-clip-automation</code>, permissions: Actions write + Contents read/write) to trigger clips & edit the queue directly from your phone. Never leaves your browser except to call <code>api.github.com</code>.</div>
+      <div class="sub">Paste a GitHub Fine-Grained Token (repo: <code>yt-clip-automation</code>, permissions: <b>Actions</b> read/write + <b>Contents</b> read/write) to trigger clips, edit settings &amp; add queue links directly from your phone.</div>
+      <div class="btns" style="margin-top:8px;">
+        <a class="qlink" style="display:inline-block;padding:8px 12px;" href="https://github.com/settings/personal-access-tokens/new" target="_blank">Create Fine-Grained Token ↗</a>
+      </div>
       <div class="grid2" style="margin-top:8px;">
         <input type="password" id="ghToken" placeholder="github_pat_..." />
         <button class="btn-ghost" onclick="saveToken()">Connect & Refresh Live Data</button>
@@ -239,11 +282,17 @@
       document.getElementById('ghToken').value = tok;
 
       try {
-        const [{ data: state }, { data: queue }, runsRes] = await Promise.all([
+        const [{ data: state }, { data: queue }, { data: cfg }, runsRes] = await Promise.all([
           fetchFile('state.json'),
           fetchFile('queue.json'),
+          fetchFile('config.json'),
           fetch(`https://api.github.com/repos/${REPO}/actions/runs?per_page=6`, { headers: headers() }),
         ]);
+        window.__cfg = cfg;
+        document.getElementById('cfg_stock').value = cfg.clips?.target_stock ?? 20;
+        document.getElementById('cfg_height').value = cfg.drive?.source_max_height ?? 2160;
+        document.getElementById('cfg_slots').value = (cfg.schedule?.daily_slots_local || IST_SLOTS).join(', ');
+        document.getElementById('cfg_count').value = cfg.clips?.default_count ?? 3;
 
         const pill = document.getElementById('connPill');
         pill.textContent = 'Connected Live';
@@ -327,6 +376,39 @@
           }),
         });
         m.textContent = put.ok ? `✅ Added ${vid} to top of queue!` : `❌ HTTP ${put.status}`;
+        if (put.ok) refreshLive();
+      } catch (e) {
+        m.textContent = `❌ ${e.message}`;
+      }
+    }
+
+    function copyText(txt) {
+      navigator.clipboard?.writeText(txt);
+      const m = document.getElementById('keyMsg');
+      m.textContent = `Copied "${txt}" — tap "2. Add to GitHub Secrets" above and paste it as the secret name.`;
+    }
+
+    async function saveRemoteConfig() {
+      const m = document.getElementById('cfgMsg');
+      if (!getTok()) { m.textContent = 'Connect your GitHub token below first to save config.json remotely.'; return; }
+      try {
+        const cur = await fetchFile('config.json');
+        const cfg = cur.data;
+        const slots = document.getElementById('cfg_slots').value.split(',').map(s => s.trim()).filter(Boolean);
+        cfg.clips.target_stock = Number(document.getElementById('cfg_stock').value || 20);
+        cfg.clips.default_count = Number(document.getElementById('cfg_count').value || 3);
+        cfg.drive.source_max_height = Number(document.getElementById('cfg_height').value || 2160);
+        cfg.schedule.daily_slots_local = slots.length ? slots : IST_SLOTS;
+        cfg.schedule.posts_per_day = cfg.schedule.daily_slots_local.length;
+        const put = await fetch(`https://api.github.com/repos/${REPO}/contents/config.json`, {
+          method: 'PUT', headers: headers(),
+          body: JSON.stringify({
+            message: 'chore: update settings from mobile Control Panel',
+            content: btoa(JSON.stringify(cfg, null, 2) + '\n'),
+            sha: cur.sha,
+          }),
+        });
+        m.textContent = put.ok ? '✅ Saved config.json live to GitHub!' : `❌ HTTP ${put.status}`;
         if (put.ok) refreshLive();
       } catch (e) {
         m.textContent = `❌ ${e.message}`;
