@@ -50,10 +50,17 @@
         <!-- ONE-CLICK MAKE ANYTIME -->
         <div class="card">
           <h2>🚀 One-Click Make &amp; Schedule Anytime</h2>
-          <label>YouTube URL (leave blank to auto-pick newest @MrBeast upload / refill 20-clip stock)</label>
-          <input type="text" id="d_url" placeholder="https://www.youtube.com/watch?v=..." />
+          <label>Cloud Mode (Drive Cache avoids YouTube cloud blocks)</label>
+          <select id="d_mode" style="width:100%;margin-bottom:8px;">
+            <option value="cloud-batch" selected>☁️ Cloud Round-Robin from Drive Cache (1–60 Shorts)</option>
+            <option value="publish-drive">📤 Publish 3/day from Ready Queue (Drive)</option>
+            <option value="url">🔗 Single YouTube URL (if not blocked)</option>
+            <option value="auto">🤖 Auto</option>
+          </select>
+          <label>YouTube URL (only needed for Single URL mode; use PC Panel to cache new links to Drive)</label>
+          <input type="text" id="d_url" placeholder="https://www.youtube.com/watch?v=... (optional in Cloud Batch)" />
           <div class="g3">
-            <div><label>Clips</label><input type="number" id="d_count" min="1" max="10" value="3" /></div>
+            <div><label>Total Clips (1–60)</label><input type="number" id="d_count" min="1" max="60" value="30" /></div>
             <div><label>Min Sec</label><input type="number" id="d_min" min="30" max="55" value="30" /></div>
             <div><label>Max Sec</label><input type="number" id="d_max" min="35" max="58" value="58" /></div>
           </div>
@@ -70,7 +77,7 @@
           </div>
           <div class="btns">
             <button class="btn-gold" onclick="triggerClipWorkflow()">🚀 Clip &amp; Schedule Now</button>
-            <button class="btn-blue" onclick="quickRefillNow()">⚡ Auto-Refill 3 Now</button>
+            <button class="btn-blue" onclick="quickRefillNow()">☁️ Make New Shorts from Drive</button>
             <button class="btn-ghost" onclick="addQueueLink()">➕ Add to Queue</button>
             <button class="btn-ghost" onclick="triggerModelProbe()">🧪 Test AI Models</button>
           </div>

@@ -332,15 +332,19 @@ function disconnectGitHub() {
 async function triggerClipWorkflow() {
   if (!window.Vault.getSession().pat) { toast("Connect GitHub token in Key Vault below first", "bad"); return; }
   try {
-    $("directorMsg").textContent = "Launching on GitHub Cloud...";
+    const modeEl = $("d_mode");
+    const urlVal = $("d_url").value.trim();
+    const modeVal = modeEl ? modeEl.value : (urlVal ? "url" : "cloud-batch");
+    $("directorMsg").textContent = `Launching (${modeVal}) on GitHub Cloud...`;
     await window.Vault.ghApi("/actions/workflows/auto_clip_and_schedule.yml/dispatches", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         ref: "main",
         inputs: {
-          video_url: $("d_url").value.trim(),
-          num_clips: String($("d_count").value || 3),
+          mode: modeVal,
+          video_url: urlVal,
+          num_clips: String($("d_count").value || 30),
           min_sec: String($("d_min").value || 30),
           max_sec: String($("d_max").value || 58),
           captions: $("d_captions").checked,
@@ -362,6 +366,7 @@ async function triggerClipWorkflow() {
 }
 
 async function quickRefillNow() {
+  if ($("d_mode")) $("d_mode").value = "cloud-batch";
   $("d_url").value = "";
   await triggerClipWorkflow();
 }
