@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
-  <title>vedsays · 2K Shorts 24/7 Live Studio</title>
+  <title>vedsays · 1:1 Square Shorts 24/7 Live Studio</title>
   <link rel="stylesheet" href="styles/glass.css" />
   <script src="https://cdn.jsdelivr.net/npm/tweetnacl@1.0.3/nacl-fast.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/blakejs@1.2.1/blake2b.min.js"></script>
@@ -21,8 +21,8 @@
 
     <div class="topbar">
       <div class="brand">
-        <h1><span>vedsays</span> · 2K Shorts Live Studio</h1>
-        <small>30–58s · 4K→2K · Editorial Gold · Self-Healing Gemini · Drive-First → 3/day IST</small>
+        <h1><span>vedsays</span> · 1:1 Square Shorts Live Studio</h1>
+        <small>30–58s · 1:1 square 1440×1440 · Editorial Gold · Self-Healing Gemini · Drive-First → 3/day IST</small>
       </div>
       <div class="top-actions">
         <span class="pill warn" id="connPill"><span class="dot"></span>Offline Preview</span>
@@ -66,7 +66,7 @@
           </div>
           <div class="g2">
             <div><label>Posts / Day</label><input type="number" id="d_ppd" min="1" max="6" value="3" /></div>
-            <div><label>Output Quality</label><input type="text" value="4K/2K → 1440×2560 CRF16" disabled /></div>
+            <div><label>Output Quality</label><input type="text" value="Square 1:1 → 1440×1440 CRF16" disabled /></div>
           </div>
           <div class="toggles">
             <label class="tgl"><input type="checkbox" id="d_captions" checked /> Editorial Gold Captions</label>
@@ -91,6 +91,13 @@
             <span class="pill" id="liveRunPill">Idle</span>
           </h2>
           <p class="muted" id="liveRunSummary">Connect your GitHub Classic Token below to see live steps &amp; logs.</p>
+          <div id="cloudLiveBox" style="margin:8px 0;padding:10px;border:1px solid #26314a;border-radius:10px;background:#0b101d;">
+            <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px;">
+              <b id="cloudLiveCounts" style="color:var(--gold);">Made: — · Remaining: —</b>
+              <span id="cloudLiveStage" class="muted">Idle</span>
+            </div>
+            <div class="bar"><div id="cloudLiveBar" style="width:0%;"></div></div>
+          </div>
           <div class="steps" id="liveSteps"></div>
           <div class="btns" style="margin-top:10px;">
             <button class="btn-ghost" onclick="fetchLatestRunLog()">↻ Refresh Live Logs</button>

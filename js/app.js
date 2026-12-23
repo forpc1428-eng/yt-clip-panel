@@ -261,6 +261,19 @@ async function syncAll(quiet = false) {
     renderQueue(q.videos || DEFAULT_QUEUE, st.processed_videos || {});
     renderRecentClips(st);
 
+    const cl = st.cloud_live || {};
+    const clTotal = Number(cl.total || 0);
+    const clMade = Number(cl.made || 0);
+    const clRem = Number(cl.remaining ?? Math.max(0, clTotal - clMade));
+    const clPct = clTotal > 0 ? Math.min(100, Math.round((clMade / clTotal) * 100)) : 0;
+    if ($("cloudLiveCounts")) {
+      $("cloudLiveCounts").textContent = clTotal > 0
+        ? `Made: ${clMade}/${clTotal} (${clPct}%) · Remaining: ${clRem}`
+        : `Made: — · Remaining: —`;
+      $("cloudLiveStage").textContent = cl.stage || "Idle";
+      $("cloudLiveBar").style.width = `${clPct}%`;
+    }
+
     $("cfg_stock").value = target;
     $("cfg_height").value = cfg.drive?.source_max_height || 2160;
     $("cfg_slots").value = (cfg.schedule?.daily_slots_local || IST_SLOTS).join(", ");
@@ -301,7 +314,8 @@ async function syncAll(quiet = false) {
       if (wfRuns[0].status === "completed") {
         fetchLatestRunLog();
       } else {
-        $("liveConsole").textContent = `Run #${wfRuns[0].run_number} is currently ${wfRuns[0].status} — steps above auto-refresh every 8 seconds...`;
+        $("liveConsole").textContent = `Run #${wfRuns[0].run_number} is currently ${wfRuns[0].status} — ${cl.stage || "steps & Made/Remaining counts auto-refresh every 8s..."}`;
+        setTimeout(() => syncAll(true), 8000);
       }
     }
 
